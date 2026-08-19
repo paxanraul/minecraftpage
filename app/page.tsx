@@ -13,7 +13,7 @@ export default function Home() {
   function enterWorld() {
     if (loading) return;
     setLoading(true);
-    window.setTimeout(() => router.push("/adventure"), 1250);
+    window.setTimeout(() => router.push("/letter"), 1250);
   }
 
   return <main className="minecraft-title-screen">
@@ -24,7 +24,7 @@ export default function Home() {
       <div className="yellow-splash">♥ только для тебя! ♥</div>
       <p className="menu-dedication">Для самой прекрасной девушки ❤</p>
       <div className="menu-buttons">
-        <GameButton onClick={enterWorld}>Начать приключение</GameButton>
+        <GameButton onClick={enterWorld}>Войти в наш мир</GameButton>
         <div className="split-buttons">
           <GameButton onClick={() => setPigTaps((value) => value + 1)}>Погладить свинку</GameButton>
           <GameButton onClick={() => setFlowerBurst((value) => value + 1)}>Сорвать цветок</GameButton>

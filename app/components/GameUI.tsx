@@ -25,7 +25,8 @@ export function LoadingWorld({ visible }: { visible: boolean }) {
   return <div className={`loading-world ${visible ? "visible" : ""}`} role="status" aria-live="polite"><div className="dirt-background" /><strong>Загрузка мира...</strong><div className="minecraft-progress"><i /></div><span>Подготавливаем уютную комнату</span></div>;
 }
 
-export function GameHud({ selected = 4, items = ["flower", "berry", "heart", "cake", "book", "diamond", "potion", "map", "star"] }: { selected?: number; items?: string[] }) {
+export function GameHud({ selected = 4 }: { selected?: number }) {
+  const items = ["flower", "berry", "heart", "cake", "book", "diamond", "potion", "map", "star"];
   return <div className="game-hud" aria-hidden="true"><div className="crosshair"><i /><i /></div><div className="hud-center"><div className="hud-bars"><div className="health-row">{Array.from({ length: 10 }, (_, index) => <i key={index}>♥</i>)}</div><div className="hunger-row">{Array.from({ length: 10 }, (_, index) => <i key={index}>♥</i>)}</div></div><div className="experience"><span>∞</span><i /></div><div className="true-hotbar">{items.map((item, index) => <span key={item} className={selected === index ? "selected" : ""}><i className={`inventory-item inventory-${item}`} /></span>)}</div></div></div>;
 }
 
