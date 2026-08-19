@@ -2,56 +2,41 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { CherryPetals, FloatingHearts, MinecraftAnimal, MinecraftHud, PixelButton, PixelFlower } from "./components/PixelWorld";
+import { GameButton, LoadingWorld, PanoramaWorld, VoxelPig } from "./components/GameUI";
 
 export default function Home() {
-  const [pigTaps, setPigTaps] = useState(0);
-  const [flowerHearts, setFlowerHearts] = useState(0);
-  const [entering, setEntering] = useState(false);
   const router = useRouter();
-  const pigMessageVisible = pigTaps >= 3;
+  const [loading, setLoading] = useState(false);
+  const [pigTaps, setPigTaps] = useState(0);
+  const [flowerBurst, setFlowerBurst] = useState(0);
 
   function enterWorld() {
-    if (entering) return;
-    setEntering(true);
-    window.setTimeout(() => router.push("/letter"), 780);
+    if (loading) return;
+    setLoading(true);
+    window.setTimeout(() => router.push("/letter"), 1250);
   }
 
-  return (
-    <main className="landing-page">
-      <div className="sky-glow" />
-      <div className="pixel-sun" aria-hidden="true"><span>♥</span></div>
-      <div className="cloud cloud-one" /><div className="cloud cloud-two" /><div className="cloud cloud-three" />
-      <FloatingHearts count={9} />
-      <CherryPetals />
-      <MinecraftHud />
-      <div className="stars" aria-hidden="true">✦　·　✧　　·　✦　·　✧</div>
-      <section className="hero" aria-labelledby="hero-title">
-        <p className="eyebrow"><span /> МИР, СОЗДАННЫЙ С ЛЮБОВЬЮ <span /></p>
-        <h1 id="hero-title">Для самой прекрасной девушки <em>❤</em></h1>
-        <span className="love-splash">100% любовь!</span>
-        <p className="intro">Я построил для тебя маленький мир.<br />Здесь нет криперов, только любовь :)</p>
-        <div className="button-link"><PixelButton onClick={enterWorld}>Войти в наш мир <b>💗</b></PixelButton></div>
-        <p className="tiny-hint">↓ здесь живут очень милые существа ↓</p>
-      </section>
-      <div className="landscape" aria-hidden="true">
-        <div className="distant-hill hill-left" /><div className="distant-hill hill-right" />
-        <div className="cherry-tree tree-left"><i /><i /><i /><i /><b /></div>
-        <div className="cherry-tree tree-right"><i /><i /><i /><i /><b /></div>
-        <div className="grass-edge" /><div className="dirt" />
+  return <main className="minecraft-title-screen">
+    <PanoramaWorld />
+    <div className="menu-vignette" />
+    <section className="minecraft-main-menu" aria-labelledby="world-title">
+      <div className="block-logo" id="world-title" aria-label="Наш мир"><span>НАШ</span><span>МИР</span></div>
+      <div className="yellow-splash">♥ только для тебя! ♥</div>
+      <p className="menu-dedication">Для самой прекрасной девушки ❤</p>
+      <div className="menu-buttons">
+        <GameButton onClick={enterWorld}>Войти в наш мир</GameButton>
+        <div className="split-buttons">
+          <GameButton onClick={() => setPigTaps((value) => value + 1)}>Погладить свинку</GameButton>
+          <GameButton onClick={() => setFlowerBurst((value) => value + 1)}>Сорвать цветок</GameButton>
+        </div>
       </div>
-      <div className="animal animal-bee"><MinecraftAnimal type="bee" /></div>
-      <button className="animal animal-pig interactive-animal" onClick={() => setPigTaps((n) => n + 1)} aria-label="Погладить поросёнка"><span className="mob-name">Хрюша ♥</span><MinecraftAnimal type="pig" /></button>
-      <div className="animal animal-sheep"><span className="mob-name">Облачко</span><MinecraftAnimal type="sheep" /></div>
-      <div className="animal animal-axolotl"><span className="mob-name">Акси</span><MinecraftAnimal type="axolotl" /></div>
-      <div className="animal animal-chicken"><span className="mob-name">Пиксель</span><MinecraftAnimal type="chicken" /></div>
-      <div className={`pig-message ${pigMessageVisible ? "visible" : ""}`} role="status">Хрю-хрю. Она самая красивая 💕</div>
-      {!pigMessageVisible && pigTaps > 0 && <div className="tap-count">{pigTaps}/3 ♥</div>}
-      <button className="flower-easter" onClick={() => setFlowerHearts((n) => n + 1)} aria-label="Потрогать волшебный цветок"><PixelFlower /></button>
-      <div className="flower-burst" key={flowerHearts} aria-hidden="true">{flowerHearts > 0 && [0,1,2,3,4].map((n) => <span key={n} style={{ "--burst": n } as React.CSSProperties}>♥</span>)}</div>
-      <div className={`portal-transition ${entering ? "active" : ""}`} aria-hidden={!entering}>
-        <div className="loading-heart">♥</div><strong>Загрузка нашего мира...</strong><div className="loading-blocks"><i /><i /><i /></div><small>создаём уют · убираем криперов</small>
-      </div>
-    </main>
-  );
+      <p className={`menu-message ${pigTaps >= 3 ? "visible" : ""}`}>Хрю-хрю. Она самая красивая ♥</p>
+      {pigTaps > 0 && pigTaps < 3 && <p className="menu-hint">Ещё {3 - pigTaps}...</p>}
+    </section>
+    <button className="title-pig" onClick={() => setPigTaps((value) => value + 1)} aria-label="Погладить свинку"><VoxelPig /><span>Хрюша</span></button>
+    <div className="title-flower" aria-hidden="true"><i /><i /><b /></div>
+    {flowerBurst > 0 && <div className="minecraft-heart-burst" key={flowerBurst}>{Array.from({ length: 7 }, (_, index) => <i key={index} style={{ "--heart": index } as React.CSSProperties}>♥</i>)}</div>}
+    <footer className="minecraft-footer"><span>Наш маленький мир 1.0</span><span>Мирный режим · 2 игрока</span></footer>
+    <LoadingWorld visible={loading} />
+  </main>;
 }
