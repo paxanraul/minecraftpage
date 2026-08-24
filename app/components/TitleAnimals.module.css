@@ -1,0 +1,775 @@
+.animals {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+  image-rendering: pixelated;
+}
+
+.animal,
+.animal * {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+}
+
+.animal *::before,
+.animal *::after {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+}
+
+.animal {
+  transform-origin: bottom center;
+  filter: saturate(.94) brightness(.9) drop-shadow(7px 9px 0 rgb(12 20 10 / 28%));
+}
+
+.groundShadow {
+  z-index: -1;
+  left: 8px;
+  bottom: -5px;
+  width: calc(100% - 16px);
+  height: 15px;
+  background: rgb(15 28 11 / 35%);
+  transform: skewX(-18deg);
+}
+
+/* Pig — close to Minecraft's broad, square proportions. */
+.pig {
+  --animal-scale: 1;
+  left: clamp(18px, 7vw, 118px);
+  bottom: clamp(34px, 8vh, 88px);
+  width: 142px;
+  height: 103px;
+  scale: var(--animal-scale);
+  animation: pigIdle 4.8s steps(2, end) infinite;
+}
+
+.pigModel {
+  inset: 0;
+}
+
+.pigBody {
+  left: 11px;
+  top: 40px;
+  width: 94px;
+  height: 48px;
+  background: #cf7d82;
+  border: 5px solid #633d3f;
+  box-shadow:
+    inset 8px 8px 0 #e99aa0,
+    inset -8px -7px 0 #aa5d65;
+}
+
+.pigBody::after {
+  content: "";
+  right: -5px;
+  top: 5px;
+  width: 8px;
+  height: 33px;
+  background: #8e4d55;
+}
+
+.pigHead {
+  z-index: 3;
+  right: 0;
+  top: 19px;
+  width: 68px;
+  height: 64px;
+  background: #e99599;
+  border: 5px solid #633d3f;
+  box-shadow:
+    inset 8px 7px 0 #f5b1b1,
+    inset -8px -7px 0 #bd6870;
+}
+
+.pigHead::after {
+  content: "";
+  right: -5px;
+  top: 8px;
+  width: 7px;
+  height: 41px;
+  background: #8f4e55;
+}
+
+.pigEar {
+  z-index: -1;
+  top: -14px;
+  width: 20px;
+  height: 22px;
+  background: #d77b82;
+  border: 5px solid #633d3f;
+  box-shadow: inset 5px 5px 0 #efa1a5;
+}
+
+.pigEarLeft {
+  left: 2px;
+}
+
+.pigEarRight {
+  right: 1px;
+}
+
+.pigEye {
+  top: 13px;
+  width: 7px;
+  height: 10px;
+  background: #151317;
+  box-shadow: inset 3px 3px 0 #f7f7f7;
+}
+
+.pigEyeLeft {
+  left: 10px;
+}
+
+.pigEyeRight {
+  right: 9px;
+}
+
+.pigCheek {
+  top: 29px;
+  width: 9px;
+  height: 6px;
+  background: #f4a6ad;
+  box-shadow: inset 3px 0 #ffbec2;
+}
+
+.pigCheek.cheekLeft { left: 3px; }
+.pigCheek.cheekRight { right: 3px; }
+
+.pigSnout {
+  left: 13px;
+  bottom: 7px;
+  width: 36px;
+  height: 22px;
+  background: #d37279;
+  border: 4px solid #75464a;
+  box-shadow: inset 4px 4px 0 #e88f95;
+}
+
+.pigSnout span {
+  top: 6px;
+  width: 4px;
+  height: 6px;
+  background: #663b42;
+}
+
+.pigSnout span:first-child {
+  left: 6px;
+}
+
+.pigSnout span:last-child {
+  right: 6px;
+}
+
+.pigLeg {
+  top: 80px;
+  width: 21px;
+  height: 23px;
+  background: #b7646b;
+  border: solid #633d3f;
+  border-width: 0 5px 5px;
+  box-shadow: inset -5px 0 0 #934e57;
+}
+
+.pigLegFront {
+  left: 74px;
+}
+
+.pigLegBack {
+  left: 18px;
+}
+
+.pigTail {
+  left: 0;
+  top: 49px;
+  width: 15px;
+  height: 15px;
+  border: 5px solid #a65c64;
+  border-right: 0;
+  box-shadow: -5px -5px 0 -1px #d57d83;
+}
+
+/* Bee — a tiny neutral mob floating outside the button column. */
+.bee {
+  --animal-scale: 1;
+  right: clamp(92px, 21vw, 340px);
+  bottom: clamp(178px, 31vh, 330px);
+  width: 92px;
+  height: 79px;
+  scale: var(--animal-scale);
+  filter: saturate(.84) brightness(.88) drop-shadow(5px 7px 0 rgb(12 20 10 / 24%));
+  animation: beeFloat 5.2s ease-in-out infinite;
+}
+
+.beeModel {
+  inset: 0;
+}
+
+.beeBody {
+  z-index: 2;
+  left: 17px;
+  top: 24px;
+  width: 63px;
+  height: 43px;
+  background: repeating-linear-gradient(90deg, #e8b92c 0 14px, #332c20 14px 22px);
+  border: 5px solid #4c3b21;
+  box-shadow:
+    inset 0 7px 0 #f7d65a,
+    inset 0 -7px 0 #b88019;
+}
+
+.beeBody::after {
+  content: "";
+  right: -5px;
+  top: 4px;
+  width: 10px;
+  height: 29px;
+  background: #b37b18;
+  border-left: 4px solid #4c3b21;
+}
+
+.beeWing {
+  z-index: 1;
+  top: 5px;
+  width: 32px;
+  height: 28px;
+  background: rgb(218 244 244 / 76%);
+  border: 4px solid #819c9e;
+  box-shadow: inset 5px 5px 0 rgb(255 255 255 / 55%);
+  transform-origin: bottom center;
+  animation: wingFlap .42s steps(2, end) infinite;
+}
+
+.beeWingLeft {
+  left: 12px;
+}
+
+.beeWingRight {
+  right: 8px;
+  animation-delay: -.21s;
+}
+
+.beeEye {
+  z-index: 3;
+  top: 10px;
+  width: 7px;
+  height: 11px;
+  background: #171515;
+  box-shadow: inset 3px 3px 0 #ececec;
+}
+
+.beeEyeLeft {
+  left: 5px;
+}
+
+.beeEyeRight {
+  left: 20px;
+}
+
+.beeCheek {
+  top: 22px;
+  width: 6px;
+  height: 5px;
+  background: #e78475;
+}
+
+.beeCheek.cheekLeft { left: 3px; }
+.beeCheek.cheekRight { left: 27px; }
+
+.beeSmile {
+  left: 10px;
+  top: 25px;
+  width: 13px;
+  height: 4px;
+  background: #5b351b;
+}
+
+.beeStinger {
+  right: 1px;
+  top: 37px;
+  width: 12px;
+  height: 12px;
+  background: #352e24;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.beeSpark {
+  width: 5px;
+  height: 5px;
+  background: #f1d54d;
+  opacity: .7;
+  animation: beePollen 2.3s steps(3, end) infinite;
+}
+
+.beeSparkOne {
+  left: 5px;
+  bottom: 4px;
+}
+
+.beeSparkTwo {
+  right: 12px;
+  bottom: 0;
+  animation-delay: -1.1s;
+}
+
+/* Fox — curled toward the panorama edge so the centre stays calm. */
+.fox {
+  --animal-scale: 1;
+  right: clamp(16px, 6vw, 102px);
+  bottom: clamp(31px, 7vh, 78px);
+  width: 164px;
+  height: 119px;
+  scale: var(--animal-scale);
+  animation: foxIdle 5.6s steps(2, end) infinite;
+}
+
+.foxModel {
+  inset: 0;
+}
+
+.foxBody {
+  left: 11px;
+  top: 58px;
+  width: 105px;
+  height: 45px;
+  background: #bd5c28;
+  border: 5px solid #56301f;
+  box-shadow:
+    inset 9px 7px 0 #dc7a38,
+    inset -8px -6px 0 #873f22;
+}
+
+.foxBody::after {
+  content: "";
+  left: 16px;
+  bottom: 0;
+  width: 39px;
+  height: 13px;
+  background: #e1c7a7;
+}
+
+.foxHead {
+  z-index: 4;
+  right: 0;
+  top: 24px;
+  width: 72px;
+  height: 69px;
+  background: #ce672d;
+  border: 5px solid #56301f;
+  box-shadow:
+    inset 8px 7px 0 #e7833c,
+    inset -8px -8px 0 #963f22;
+}
+
+.foxHead::after {
+  content: "";
+  right: -5px;
+  top: 8px;
+  width: 8px;
+  height: 46px;
+  background: #73351f;
+}
+
+.foxEar {
+  z-index: -1;
+  top: -25px;
+  width: 27px;
+  height: 31px;
+  background: #b24e26;
+  border: 5px solid #56301f;
+  clip-path: polygon(0 100%, 0 0, 100% 31%, 100% 100%);
+}
+
+.foxEar::after {
+  content: "";
+  left: 6px;
+  top: 5px;
+  width: 9px;
+  height: 13px;
+  background: #37221c;
+}
+
+.foxEarLeft {
+  left: 2px;
+}
+
+.foxEarRight {
+  right: 1px;
+  transform: scaleX(-1);
+}
+
+.foxEye {
+  top: 17px;
+  width: 11px;
+  height: 7px;
+  background: #171414;
+  animation: foxBlink 5.6s steps(1, end) infinite;
+}
+
+.foxEyeLeft {
+  left: 11px;
+}
+
+.foxEyeRight {
+  right: 10px;
+}
+
+.foxCheek {
+  top: 29px;
+  width: 10px;
+  height: 6px;
+  background: #ed936f;
+}
+
+.foxCheek.cheekLeft { left: 5px; }
+.foxCheek.cheekRight { right: 5px; }
+
+.foxMuzzle {
+  left: 13px;
+  bottom: 7px;
+  width: 40px;
+  height: 24px;
+  background: #e8d2b7;
+  border: 4px solid #71422e;
+  box-shadow: inset 5px 4px 0 #f5e3ca;
+}
+
+.foxMuzzle span {
+  left: 13px;
+  top: 4px;
+  width: 8px;
+  height: 7px;
+  background: #211918;
+}
+
+.foxLeg {
+  top: 94px;
+  width: 23px;
+  height: 25px;
+  background: #753c25;
+  border: solid #4d2d20;
+  border-width: 0 5px 5px;
+  box-shadow: inset -5px 0 0 #4b2b21;
+}
+
+.foxLegFront {
+  left: 83px;
+}
+
+.foxLegBack {
+  left: 22px;
+}
+
+.foxTail {
+  z-index: 3;
+  left: -4px;
+  top: 46px;
+  width: 68px;
+  height: 59px;
+  background: #ad4e25;
+  border: 5px solid #56301f;
+  box-shadow: inset 7px 7px 0 #d47131;
+  transform: rotate(-13deg);
+  transform-origin: right bottom;
+}
+
+.foxTail span {
+  left: -5px;
+  top: -5px;
+  width: 26px;
+  height: 59px;
+  background: #e6d7bd;
+  border: 5px solid #56301f;
+  border-right: 0;
+  box-shadow: inset 6px 6px 0 #f4e8d1;
+}
+
+.petHeart {
+  z-index: 8;
+  top: 0;
+  right: 2px;
+  color: #ff8ca8;
+  font-family: Monocraft, monospace;
+  font-size: 18px;
+  line-height: 1;
+  text-shadow: 2px 2px #6c263b;
+  animation: petHeartFloat 3.2s steps(3, end) infinite;
+}
+
+.bee .petHeart { top: 1px; right: 0; font-size: 14px; }
+.fox .petHeart { top: 2px; right: 2px; }
+
+/* Sheep — a small, woolly companion with a large expressive face. */
+.sheep {
+  --animal-scale: 1;
+  left: clamp(178px, 23vw, 310px);
+  bottom: clamp(38px, 8vh, 84px);
+  width: 145px;
+  height: 112px;
+  scale: var(--animal-scale);
+  animation: sheepIdle 5.1s steps(2, end) infinite;
+}
+
+.sheepModel {
+  inset: 0;
+}
+
+.sheepBody {
+  left: 7px;
+  top: 43px;
+  width: 99px;
+  height: 50px;
+  background: #ded9cb;
+  border: 5px solid #57534d;
+  box-shadow:
+    inset 9px 8px 0 #f7f3e8,
+    inset -8px -7px 0 #b9b4aa;
+}
+
+.sheepBody::before {
+  content: "";
+  left: 7px;
+  top: -13px;
+  width: 27px;
+  height: 18px;
+  background: #f4f0e5;
+  border: 5px solid #57534d;
+  box-shadow:
+    27px -4px 0 -5px #f4f0e5,
+    27px -4px 0 0 #57534d,
+    54px 1px 0 -5px #e5e0d4,
+    54px 1px 0 0 #57534d;
+}
+
+.sheepBody::after {
+  content: "";
+  left: -14px;
+  top: 10px;
+  width: 17px;
+  height: 25px;
+  background: #d8d3c6;
+  border: 5px solid #57534d;
+  box-shadow: inset 5px 5px #f2eee4;
+}
+
+.sheepHead {
+  z-index: 4;
+  right: 0;
+  top: 23px;
+  width: 62px;
+  height: 68px;
+  background: #77726d;
+  border: 5px solid #373532;
+  box-shadow:
+    inset 8px 7px 0 #96908a,
+    inset -7px -7px 0 #5a5652;
+}
+
+.sheepHead::before {
+  content: "";
+  left: 5px;
+  top: -15px;
+  width: 42px;
+  height: 18px;
+  background: #f1ede2;
+  border: 5px solid #57534d;
+  box-shadow: inset 6px 5px #fffdf7;
+}
+
+.sheepEar {
+  z-index: -1;
+  top: 6px;
+  width: 20px;
+  height: 15px;
+  background: #918780;
+  border: 4px solid #373532;
+}
+
+.sheepEarLeft { left: -16px; }
+.sheepEarRight { right: -16px; }
+
+.sheepEye {
+  top: 15px;
+  width: 9px;
+  height: 12px;
+  background: #151515;
+  box-shadow: inset 4px 4px #f7f7f7;
+  animation: sheepBlink 5.1s steps(1, end) infinite;
+}
+
+.sheepEyeLeft { left: 9px; }
+.sheepEyeRight { right: 9px; }
+
+.sheepCheek {
+  top: 32px;
+  width: 10px;
+  height: 6px;
+  background: #cf8e91;
+}
+
+.sheepCheek.cheekLeft { left: 5px; }
+.sheepCheek.cheekRight { right: 5px; }
+
+.sheepMuzzle {
+  left: 18px;
+  bottom: 8px;
+  width: 17px;
+  height: 10px;
+  background: #4b4542;
+  box-shadow: 0 5px #625b56;
+}
+
+.sheepLeg {
+  top: 87px;
+  width: 20px;
+  height: 25px;
+  background: #77716b;
+  border: solid #3b3835;
+  border-width: 0 5px 5px;
+  box-shadow: inset -5px 0 #57524d;
+}
+
+.sheepLegFront { left: 75px; }
+.sheepLegBack { left: 19px; }
+
+.sheep .petHeart { top: 1px; right: 0; }
+
+@keyframes pigIdle {
+  0%, 45%, 100% { transform: translateY(0); }
+  50%, 55% { transform: translateY(-3px); }
+}
+
+@keyframes beeFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+  35% { transform: translate3d(-7px, -10px, 0) rotate(2deg); }
+  70% { transform: translate3d(4px, -5px, 0) rotate(0); }
+}
+
+@keyframes wingFlap {
+  50% { transform: translateY(5px) scaleY(.58); }
+}
+
+@keyframes beePollen {
+  0% { transform: translateY(-4px); opacity: 0; }
+  35% { opacity: .7; }
+  100% { transform: translateY(15px); opacity: 0; }
+}
+
+@keyframes foxIdle {
+  0%, 42%, 100% { transform: translateY(0); }
+  48%, 54% { transform: translateY(-2px); }
+}
+
+@keyframes foxBlink {
+  0%, 46%, 50%, 100% { height: 7px; }
+  47%, 49% { height: 3px; transform: translateY(2px); }
+}
+
+@keyframes sheepIdle {
+  0%, 41%, 100% { transform: translateY(0); }
+  47%, 53% { transform: translateY(-3px); }
+}
+
+@keyframes sheepBlink {
+  0%, 43%, 47%, 100% { height: 12px; }
+  44%, 46% { height: 3px; transform: translateY(4px); }
+}
+
+@keyframes petHeartFloat {
+  0%, 70%, 100% { transform: translateY(0); opacity: .72; }
+  78%, 88% { transform: translateY(-5px); opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .pig {
+    --animal-scale: .82;
+    left: -9px;
+    bottom: 38px;
+  }
+
+  .fox {
+    --animal-scale: .8;
+    right: -12px;
+    bottom: 37px;
+  }
+
+  .bee {
+    --animal-scale: .78;
+    right: 4vw;
+    bottom: 27vh;
+  }
+
+  .sheep {
+    --animal-scale: .76;
+    left: 15vw;
+    bottom: 35px;
+  }
+}
+
+@media (max-width: 560px) {
+  .animal {
+    opacity: .72;
+    filter: saturate(.82) brightness(.72) drop-shadow(4px 6px 0 rgb(12 20 10 / 22%));
+  }
+
+  .pig {
+    --animal-scale: .66;
+    left: -28px;
+    bottom: 21px;
+  }
+
+  .fox {
+    --animal-scale: .64;
+    right: -36px;
+    bottom: 24px;
+  }
+
+  .bee {
+    --animal-scale: .62;
+    right: -7px;
+    bottom: 25vh;
+  }
+
+  .sheep {
+    --animal-scale: .55;
+    left: 50%;
+    bottom: 18px;
+    margin-left: -72px;
+  }
+}
+
+@media (max-height: 620px) {
+  .pig {
+    bottom: 18px;
+  }
+
+  .fox {
+    bottom: 17px;
+  }
+
+  .bee {
+    bottom: 26%;
+  }
+
+  .sheep {
+    bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pig,
+  .bee,
+  .fox,
+  .sheep,
+  .beeWing,
+  .beeSpark,
+  .foxEye,
+  .sheepEye,
+  .petHeart {
+    animation: none;
+  }
+}

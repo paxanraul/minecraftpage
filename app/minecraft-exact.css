@@ -1,0 +1,949 @@
+/* Final vanilla Java Edition pass. The textures in /minecraft/exact are
+   unfiltered Minecraft resources, kept at whole-number GUI scales. */
+
+/* Title screen and menus */
+.java-edition-menu .game-button,
+.java-dialog .game-button,
+.book-controls .game-button {
+  height: 40px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 6px solid transparent;
+  border-image-source: url('/minecraft/exact/gui/button.png');
+  border-image-slice: 3 fill;
+  border-image-width: 6px;
+  border-image-repeat: stretch;
+  background: none;
+  box-shadow: none;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  text-shadow: 2px 2px #3f3f3f;
+}
+
+.java-edition-menu .game-button::before,
+.java-dialog .game-button::before,
+.book-controls .game-button::before {
+  display: none;
+}
+
+.java-edition-menu .game-button:hover,
+.java-edition-menu .game-button:focus-visible,
+.java-dialog .game-button:hover,
+.java-dialog .game-button:focus-visible,
+.book-controls .game-button:hover,
+.book-controls .game-button:focus-visible {
+  border-image-source: url('/minecraft/exact/gui/button_highlighted.png');
+  background: none;
+  color: #ffffa0;
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.java-menu-buttons {
+  width: min(400px, calc(100vw - 24px));
+  gap: 4px;
+}
+
+.java-bottom-row {
+  grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr) 40px;
+  gap: 4px;
+  margin-top: 0;
+}
+
+.java-square-button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 6px solid transparent;
+  border-image-source: url('/minecraft/exact/gui/button.png');
+  border-image-slice: 3 fill;
+  border-image-width: 6px;
+  border-image-repeat: stretch;
+  background: none;
+  box-shadow: none;
+}
+
+.java-square-button:hover,
+.java-square-button:focus-visible {
+  border-image-source: url('/minecraft/exact/gui/button_highlighted.png');
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+.java-square-button::before {
+  display: none;
+}
+
+.java-square-button i {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin: -1px auto 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 30px 30px;
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  text-shadow: none;
+  image-rendering: pixelated;
+}
+
+.language-button i { background-image: url('/minecraft/exact/gui/language.png'); }
+.accessibility-button i { background-image: url('/minecraft/exact/gui/accessibility.png'); }
+
+.java-logo-area { top: 7%; }
+.java-menu-buttons { top: 47.6%; }
+.java-footer { bottom: 4px; font-size: 12px; }
+.java-toast { top: calc(47.6% + 208px); }
+
+.java-panorama-shade {
+  background:
+    radial-gradient(ellipse at center, transparent 18%, rgb(0 0 0 / 18%) 58%, rgb(0 0 0 / 66%) 135%),
+    linear-gradient(rgb(0 0 0 / 6%), transparent 34%, rgb(0 0 0 / 18%));
+}
+
+.java-panorama-shade::after { display: none; }
+
+.dirt-background,
+.java-dialog-backdrop {
+  background-color: #75533d;
+  background-image: url('/minecraft/exact/block/dirt.png');
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  image-rendering: pixelated;
+}
+
+.dirt-background { filter: brightness(.5); }
+
+.loading-world {
+  gap: 10px;
+  background: transparent;
+}
+
+.loading-scene-dim {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(rgb(0 0 0 / 52%), rgb(0 0 0 / 52%)),
+    url('/minecraft/exact/panorama/panorama_0.png') center / cover no-repeat;
+}
+
+.loading-world strong {
+  margin-bottom: 3px;
+  font-size: 20px;
+  font-weight: 400;
+  text-shadow: 2px 2px #3f3f3f;
+}
+
+.chunk-status {
+  display: grid;
+  grid-template-columns: repeat(9, 6px);
+  grid-template-rows: repeat(9, 6px);
+  width: 54px;
+  height: 54px;
+  background: #151515;
+  box-shadow: 0 0 0 2px #000;
+}
+
+.chunk-status i {
+  width: 6px;
+  height: 6px;
+  background: #586b31;
+  opacity: 0;
+  animation: chunkReveal .72s steps(1, end) forwards;
+  animation-delay: calc((var(--chunk) % 23) * 20ms);
+}
+
+.chunk-status i:nth-child(3n) { background: #6f7f3a; }
+.chunk-status i:nth-child(4n) { background: #455d2c; }
+.chunk-status i:nth-child(7n) { background: #8b7940; }
+.chunk-status i:nth-child(11n) { background: #727272; }
+
+.loading-percentage {
+  min-height: 18px;
+  color: #fff;
+  font-size: 15px;
+  text-shadow: 2px 2px #3f3f3f;
+}
+
+.loading-percentage::before {
+  content: '0%';
+  animation: loadingPercent 1.15s steps(1, end) forwards;
+}
+
+.loading-world small {
+  color: #cfcfcf;
+  font-size: 12px;
+  text-shadow: 2px 2px #222;
+}
+
+@keyframes chunkReveal { to { opacity: 1; } }
+@keyframes loadingPercent {
+  0% { content: '0%'; }
+  18% { content: '17%'; }
+  38% { content: '38%'; }
+  61% { content: '62%'; }
+  82% { content: '89%'; }
+  100% { content: '100%'; }
+}
+
+.java-dialog-backdrop {
+  background-blend-mode: multiply;
+  background-color: #777;
+}
+
+.java-dialog {
+  width: min(600px, calc(100vw - 24px));
+  padding: 22px 100px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.java-dialog h2 { font-size: 24px; }
+.java-dialog p { color: #fff; text-shadow: 2px 2px #3f3f3f; }
+
+/* First-person oak cabin, built from actual block faces. */
+.chest-cabin {
+  background: #6f4d2d url('/minecraft/exact/block/oak_planks.png') 0 0 / 160px 160px repeat;
+  filter: brightness(.82) saturate(.9);
+  image-rendering: pixelated;
+}
+
+.chest-cabin::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 31%;
+  background:
+    linear-gradient(rgb(0 0 0 / 38%), rgb(0 0 0 / 38%)),
+    #80512e url('/minecraft/exact/block/oak_planks.png') 0 0 / 160px 160px repeat;
+  box-shadow: none;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.chest-cabin .plank-wall {
+  inset: 0 0 29%;
+  background: #9b6a3c url('/minecraft/exact/block/oak_planks.png') 0 0 / 128px 128px repeat;
+  box-shadow: inset 0 0 190px #100905, inset 0 -58px 80px rgb(21 11 5 / 65%);
+  image-rendering: pixelated;
+}
+
+.oak-floor {
+  left: -36%;
+  right: -36%;
+  bottom: -24%;
+  height: 64%;
+  transform: rotateX(55deg);
+  background: #80512e url('/minecraft/exact/block/oak_planks.png') 0 0 / 160px 160px repeat;
+  box-shadow: inset 0 92px 110px rgb(0 0 0 / 48%);
+  image-rendering: pixelated;
+}
+
+.chest-cabin .beam,
+.ceiling-beam {
+  border: 0;
+  background-color: #49301f;
+  background-image: url('/minecraft/exact/block/spruce_log.png');
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  box-shadow: 9px 0 rgb(0 0 0 / 24%);
+  image-rendering: pixelated;
+}
+
+.chest-cabin .beam { width: 64px; }
+.ceiling-beam { height: 64px; box-shadow: 0 12px rgb(0 0 0 / 28%); }
+
+.chest-cabin .cabin-window {
+  top: 15%;
+  left: 18%;
+  width: 288px;
+  height: 224px;
+  padding: 32px;
+  border: 0;
+  background: #3e2516 url('/minecraft/exact/block/spruce_log.png') 0 0 / 64px 64px repeat;
+  box-shadow: 0 0 0 6px #21140d, 10px 12px rgb(0 0 0 / 32%), inset 0 0 0 5px #21140d;
+  image-rendering: pixelated;
+}
+
+.chest-cabin .cabin-window::before,
+.chest-cabin .cabin-window::after {
+  z-index: 4;
+  background: #3e2516 url('/minecraft/exact/block/spruce_log.png') center / 48px 48px repeat;
+}
+
+.chest-cabin .cabin-window::before {
+  top: 32px;
+  bottom: 32px;
+  left: 132px;
+  width: 24px;
+  height: auto;
+}
+
+.chest-cabin .cabin-window::after {
+  top: 100px;
+  left: 32px;
+  right: 32px;
+  width: auto;
+  height: 24px;
+}
+
+.chest-cabin .window-sky {
+  inset: 32px;
+  overflow: hidden;
+  background: linear-gradient(#6ca8d0 0 61%, #507b36 61%);
+  box-shadow: inset 0 0 28px rgb(191 226 255 / 38%);
+}
+
+.chest-cabin .cabin-window > b {
+  z-index: 2;
+  right: 45px;
+  top: 45px;
+  width: 32px;
+  height: 32px;
+  background: #fff0a8;
+}
+
+.chest-cabin .window-sky::before {
+  left: 73px;
+  bottom: 0;
+  width: 20px;
+  height: 79px;
+  background: #5a3822;
+  box-shadow: inset 6px 0 #795039, inset -5px 0 #382316;
+}
+
+.chest-cabin .window-sky::after {
+  left: 24px;
+  bottom: 61px;
+  width: 72px;
+  height: 57px;
+  background: #285822;
+  box-shadow: 18px -22px #39742d, 49px -10px #316827, 22px 22px #214d1c, 59px 16px #2b5e22;
+  filter: drop-shadow(6px 6px #173712);
+}
+
+.chest-cabin .torch {
+  width: 64px;
+  height: 64px;
+  border: 0;
+  background: url('/minecraft/exact/block/torch.png') center / 64px 64px no-repeat;
+  filter: drop-shadow(0 0 18px #ff9d28) drop-shadow(0 0 34px rgb(255 143 30 / 68%));
+  image-rendering: pixelated;
+}
+
+.chest-cabin .torch i { display: none; }
+.chest-cabin .torch-left { left: 7%; transform: rotate(0); }
+.chest-cabin .torch-right { right: 7%; transform: scaleX(-1); }
+
+.crafting-table,
+.furnace {
+  width: 128px;
+  height: 128px;
+  border: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 128px 128px;
+  box-shadow: 0 12px rgb(0 0 0 / 35%);
+  image-rendering: pixelated;
+}
+
+.crafting-table {
+  background-color: #795023;
+  background-image: url('/minecraft/exact/block/crafting_table_front.png');
+  box-shadow: 0 12px rgb(0 0 0 / 35%), inset 0 0 0 1px rgb(35 20 10 / 50%);
+  isolation: isolate;
+}
+
+.crafting-table::before {
+  content: '';
+  z-index: 1;
+  top: -32px;
+  left: 0;
+  right: 0;
+  height: 32px;
+  border: 0;
+  background: url('/minecraft/exact/block/crafting_table_top.png') center / 128px 32px no-repeat;
+  box-shadow: none;
+  clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
+  transform: none;
+}
+
+.crafting-table::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -32px;
+  right: -26px;
+  width: 26px;
+  height: 160px;
+  background: url('/minecraft/exact/block/crafting_table_side.png') center / 26px 128px repeat-y;
+  clip-path: polygon(0 20%, 100% 0, 100% 80%, 0 100%);
+  filter: brightness(.68);
+}
+
+.furnace {
+  background-color: #777;
+  background-image: url('/minecraft/exact/block/furnace_front_on.png');
+}
+
+.crafting-table i,
+.crafting-table b,
+.furnace i,
+.furnace b { display: none; }
+
+.chest-cabin .room-sign {
+  border: 5px solid #3d2717;
+  background: #9b6a3c url('/minecraft/exact/block/oak_planks.png') center / 96px 96px;
+  box-shadow: 7px 8px rgb(0 0 0 / 30%);
+  text-shadow: 1px 1px #c49a68;
+  image-rendering: pixelated;
+}
+
+.player-hand {
+  right: 3vw;
+  bottom: -42px;
+  width: 112px;
+  height: 336px;
+  min-width: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(8px 11px 0 rgb(0 0 0 / 28%));
+  transform: rotate(-29deg);
+  transform-origin: bottom right;
+  image-rendering: pixelated;
+}
+
+.player-hand::before,
+.player-hand::after {
+  content: '';
+  position: absolute;
+  width: 112px;
+  height: 336px;
+  background-color: #a66e50;
+  background-image:
+    url('/minecraft/exact/entity/steve.png'),
+    url('/minecraft/exact/entity/steve.png');
+  background-repeat: no-repeat;
+  background-size: 1792px 1792px;
+  image-rendering: pixelated;
+}
+
+/* In first person the fist is the far end: flip the skin UV so Steve's hand
+   leads the arm and the turquoise sleeve remains nearest the player. */
+.player-hand::before {
+  inset: 0;
+  background-position: -1232px -1008px, -1232px -560px;
+  transform: scaleY(-1);
+}
+
+/* The adjacent four-pixel arm face gives the hand its in-game cuboid depth. */
+.player-hand::after {
+  top: 0;
+  left: 100%;
+  background-position: -1344px -1008px, -1344px -560px;
+  transform: skewY(22deg) scaleX(.24) scaleY(-1);
+  transform-origin: left center;
+  filter: brightness(.76);
+}
+
+.view-inventory .player-hand,
+.view-book .player-hand { display: none; }
+
+.view-inventory .escape-hint,
+.view-book .escape-hint { display: none; }
+
+/* Chest entity atlas. Front UVs are enlarged by exactly 16x. */
+.center-chest {
+  bottom: 9%;
+  width: 224px;
+  height: 240px;
+  filter: drop-shadow(13px 18px rgb(0 0 0 / 55%));
+  perspective: 440px;
+}
+
+.center-chest::after {
+  left: 7px;
+  right: -25px;
+  bottom: -23px;
+  height: 28px;
+}
+
+.center-chest-lid {
+  left: 0;
+  top: 0;
+  width: 224px;
+  height: 80px;
+  border: 0;
+  background-color: transparent;
+  background-image: url('/minecraft/exact/entity/chest_normal.png');
+  background-position: -224px -224px;
+  background-repeat: no-repeat;
+  background-size: 1024px 1024px;
+  box-shadow: none;
+  transform-origin: 50% 100%;
+  image-rendering: pixelated;
+}
+
+.center-chest-lid::after { display: none; }
+
+.center-chest-base {
+  left: 0;
+  top: 80px;
+  width: 224px;
+  height: 160px;
+  border: 0;
+  background-color: transparent;
+  background-image: url('/minecraft/exact/entity/chest_normal.png');
+  background-position: -224px -528px;
+  background-repeat: no-repeat;
+  background-size: 1024px 1024px;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+
+.center-chest-interior {
+  left: 8px;
+  top: 63px;
+  width: 208px;
+  height: 72px;
+  border: 8px solid #2d2117;
+  background: #070504;
+  box-shadow: inset 0 18px #000, inset 0 -8px #4c2b18;
+}
+
+.center-chest-latch {
+  left: 96px;
+  top: 50px;
+  width: 32px;
+  height: 48px;
+  border: 0;
+  background: linear-gradient(90deg, #bdbdbd 0 7px, #eee 7px 15px, #8b8b8b 15px 25px, #555 25px);
+  box-shadow: 0 0 0 5px #343434;
+}
+
+.chest-interaction-hint {
+  top: auto;
+  bottom: calc(9% + 260px);
+}
+
+@keyframes chestLidOpen {
+  0%, 12% { transform: rotateX(0); }
+  55% { transform: rotateX(-88deg); }
+  74% { transform: rotateX(-62deg); }
+  88% { transform: rotateX(-76deg); }
+  100% { transform: rotateX(-72deg); }
+}
+
+/* Vanilla tutorial and advancement toast frames. */
+.tutorial-toast,
+.game-achievement {
+  width: 480px;
+  height: 96px;
+  max-width: calc(100vw - 34px);
+  gap: 12px;
+  padding: 15px 18px;
+  border: 0;
+  background-color: transparent;
+  background-position: left top;
+  background-repeat: no-repeat;
+  background-size: 480px 96px;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+
+.tutorial-toast,
+.chest-room-screen .game-achievement {
+  top: 0;
+  right: 0;
+}
+
+.tutorial-toast {
+  background-image: url('/minecraft/exact/gui/tutorial.png');
+  color: #202020;
+}
+
+.tutorial-toast > i {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border: 0;
+  background: url('/minecraft/exact/gui/mouse.png') center / 60px 60px no-repeat;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+  text-shadow: none;
+  image-rendering: pixelated;
+}
+
+.tutorial-toast > i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/minecraft/exact/gui/right_click.png') center / 60px 60px no-repeat;
+  transform: scaleX(-1);
+  image-rendering: pixelated;
+}
+
+.tutorial-toast strong,
+.tutorial-toast span {
+  color: #202020;
+  text-shadow: none;
+}
+
+.tutorial-toast strong { color: #500050; font-size: 15px; }
+.tutorial-toast span { font-size: 13px; }
+
+.game-achievement {
+  background-image: url('/minecraft/exact/gui/advancement.png');
+}
+
+.game-achievement .achievement-heart {
+  width: 60px;
+  height: 60px;
+  border: 0;
+  background: url('/minecraft/items/book.png') center / 48px 48px no-repeat;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+  text-shadow: none;
+  image-rendering: pixelated;
+}
+
+.game-achievement.love-achievement .achievement-heart,
+.chest-room-screen .love-achievement .achievement-heart {
+  background: url('/minecraft/hud/heart/full.png') center / 54px 54px no-repeat;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+
+.game-achievement strong { margin-bottom: 5px; font-size: 15px; }
+.game-achievement span { font-size: 13px; }
+.chest-room-screen .love-achievement span { color: #fff; }
+
+.game-particles i {
+  width: 32px;
+  height: 32px;
+  background: url('/minecraft/exact/particle/heart.png') center / 32px 32px no-repeat;
+  color: transparent;
+  font-size: 0;
+  text-shadow: none;
+  image-rendering: pixelated;
+}
+
+/* Single-chest GUI assembled from the official generic_54 texture.
+   The six-row middle is removed exactly as Minecraft does for 3 rows. */
+.chest-inventory-gui {
+  --slot: 54px;
+  position: relative;
+  width: 528px;
+  height: 504px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: 12px 12px rgb(0 0 0 / 52%);
+  color: #3f3f3f;
+  text-shadow: none;
+  image-rendering: pixelated;
+}
+
+.chest-inventory-gui::before,
+.chest-inventory-gui::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  width: 528px;
+  background-image: url('/minecraft/exact/gui/generic_54.png');
+  background-repeat: no-repeat;
+  background-size: 768px 768px;
+  pointer-events: none;
+}
+
+.chest-inventory-gui::before {
+  top: 0;
+  height: 213px;
+  background-position: 0 0;
+}
+
+.chest-inventory-gui::after {
+  top: 213px;
+  height: 288px;
+  background-position: 0 -378px;
+}
+
+.chest-inventory-gui h1,
+.chest-inventory-gui h2,
+.chest-slot-grid,
+.player-slot-grid,
+.inventory-tip,
+.inventory-escape {
+  position: absolute;
+  z-index: 2;
+}
+
+.chest-inventory-gui h1,
+.chest-inventory-gui h2 {
+  left: 24px;
+  margin: 0;
+  color: #404040;
+  font-size: 20px;
+  line-height: 1;
+  text-shadow: none;
+}
+
+.chest-inventory-gui h1 { top: 18px; }
+.chest-inventory-gui h2 { top: 222px; }
+
+.chest-slot-grid,
+.player-slot-grid {
+  left: 24px;
+  display: grid;
+  grid-template-columns: repeat(9, var(--slot));
+  justify-content: start;
+}
+
+.chest-slot-grid { top: 54px; }
+
+.player-slot-grid {
+  top: 255px;
+  grid-template-rows: repeat(3, var(--slot)) 12px var(--slot);
+}
+
+.player-slot-grid > .gui-slot:nth-child(n + 28) { grid-row: 5; }
+
+.gui-slot {
+  width: var(--slot);
+  height: var(--slot);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.letter-slot:hover,
+.letter-slot:focus-visible {
+  background: rgb(255 255 255 / 20%);
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+
+.gui-book-item,
+.inventory-book {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: url('/minecraft/exact/item/written_book.png') center / 48px 48px no-repeat;
+  box-shadow: none;
+  transform: none;
+  image-rendering: pixelated;
+}
+
+.gui-book-item::before,
+.inventory-book::before { display: none; }
+
+.item-count { right: 3px; bottom: 0; font-size: 18px; }
+.inventory-tip { left: 0; right: 0; bottom: -28px; margin: 0; color: #fff; text-shadow: 2px 2px #222; }
+.inventory-escape { right: 0; bottom: -62px; }
+
+/* Book & quill at GUI Scale 3, including the original page arrows. */
+.inventory-overlay,
+.book-overlay { background: rgb(0 0 0 / 25%); backdrop-filter: none; }
+.book-overlay { place-items: start center; padding: 6px 0 0; overflow: auto; }
+.book-and-quill { gap: 6px; }
+
+.book-page {
+  width: 576px;
+  height: 576px;
+  max-width: none;
+  max-height: none;
+  padding: 96px 126px 58px 108px;
+  background: url('/minecraft/exact/gui/book.png') 0 0 / 768px 768px no-repeat;
+  box-shadow: none;
+  clip-path: none;
+  image-rendering: pixelated;
+}
+
+.book-page::before { display: none; }
+.page-number {
+  position: absolute;
+  top: 54px;
+  right: 132px;
+  margin: 0;
+  font-size: 14px;
+}
+.book-page h1 { margin: 0 0 20px; font-size: 23px; line-height: 1.23; }
+.book-text { font-size: 17px; line-height: 1.3; }
+.book-text p { margin: 0 0 17px; }
+.book-text .rare-loot { margin-top: 20px; text-shadow: none; }
+.book-heart-button { padding: 8px; font-size: 16px; }
+
+.book-arrow {
+  bottom: 60px;
+  width: 69px;
+  height: 39px;
+  border: 0;
+  background-color: transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 69px 39px;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+  image-rendering: pixelated;
+}
+
+.book-arrow.previous { left: 129px; background-image: url('/minecraft/exact/gui/page_backward.png'); }
+.book-arrow.next { left: 348px; background-image: url('/minecraft/exact/gui/page_forward.png'); }
+.book-arrow.previous:hover,
+.book-arrow.previous:focus-visible { background-image: url('/minecraft/exact/gui/page_backward_highlighted.png'); outline: 0; }
+.book-arrow.next:hover,
+.book-arrow.next:focus-visible { background-image: url('/minecraft/exact/gui/page_forward_highlighted.png'); outline: 0; }
+.book-controls { width: 600px; }
+.game-button.compact { width: 600px; }
+.book-controls .game-button {
+  height: 60px;
+  min-height: 60px;
+  border-width: 9px;
+  border-image-width: 9px;
+  font-size: 24px;
+  text-shadow: 3px 3px #3f3f3f;
+}
+
+@media (max-width: 720px), (max-height: 700px) {
+  .java-logo-area { top: 6%; }
+  .java-menu-buttons { top: 45%; }
+  .java-toast { top: calc(45% + 208px); }
+  .java-footer { font-size: 8px; }
+  .java-dialog { padding-inline: 0; }
+
+  .chest-cabin .cabin-window {
+    left: 4%;
+    transform: scale(.68);
+    transform-origin: top left;
+  }
+
+  .center-chest { bottom: 10%; }
+  .chest-interaction-hint { bottom: calc(10% + 205px); }
+
+  .player-hand {
+    right: 2px;
+    bottom: -24px;
+    width: 80px;
+    height: 240px;
+    filter: drop-shadow(6px 8px 0 rgb(0 0 0 / 28%));
+    transform: rotate(-27deg);
+  }
+
+  .player-hand::before,
+  .player-hand::after {
+    width: 80px;
+    height: 240px;
+    background-size: 1280px 1280px;
+  }
+
+  .player-hand::before {
+    background-position: -880px -720px, -880px -400px;
+  }
+
+  .player-hand::after {
+    background-position: -960px -720px, -960px -400px;
+  }
+
+  .tutorial-toast,
+  .game-achievement {
+    width: 320px;
+    height: 64px;
+    max-width: calc(100vw - 20px);
+    gap: 8px;
+    padding: 10px 12px;
+    background-size: 320px 64px;
+  }
+
+  .tutorial-toast > i,
+  .game-achievement .achievement-heart {
+    width: 40px;
+    height: 40px;
+    background-size: 40px 40px;
+  }
+
+  .game-achievement.love-achievement .achievement-heart,
+  .chest-room-screen .love-achievement .achievement-heart { background-size: 36px 36px; }
+  .tutorial-toast strong,
+  .game-achievement strong { margin-bottom: 2px; font-size: 10px; }
+  .tutorial-toast span,
+  .game-achievement span { font-size: 9px; }
+
+  .chest-inventory-gui {
+    --slot: 36px;
+    width: 352px;
+    height: 336px;
+    padding: 0;
+  }
+
+  .chest-inventory-gui::before,
+  .chest-inventory-gui::after {
+    width: 352px;
+    background-size: 512px 512px;
+  }
+
+  .chest-inventory-gui::before { height: 142px; }
+  .chest-inventory-gui::after { top: 142px; height: 192px; background-position: 0 -252px; }
+  .chest-inventory-gui h1,
+  .chest-inventory-gui h2 { left: 16px; font-size: 13px; }
+  .chest-inventory-gui h1 { top: 12px; }
+  .chest-inventory-gui h2 { top: 148px; }
+  .chest-slot-grid,
+  .player-slot-grid { left: 16px; }
+  .chest-slot-grid { top: 36px; }
+  .player-slot-grid { top: 170px; grid-template-rows: repeat(3, 36px) 8px 36px; }
+  .gui-book-item,
+  .inventory-book { width: 32px; height: 32px; background-size: 32px 32px; }
+  .item-count { font-size: 12px; }
+
+  .book-page {
+    width: 384px;
+    height: 384px;
+    padding: 64px 84px 39px 72px;
+    background-size: 512px 512px;
+  }
+
+  .book-overlay { padding-top: 4px; }
+  .book-and-quill { gap: 4px; }
+
+  .page-number { top: 36px; right: 88px; font-size: 9px; }
+  .book-page h1 { margin-bottom: 10px; font-size: 15px; }
+  .book-text { font-size: 11px; line-height: 1.28; }
+  .book-text p { margin-bottom: 9px; }
+  .book-text .rare-loot { margin-top: 10px; }
+  .book-heart-button { padding: 5px; font-size: 11px; }
+  .book-arrow { bottom: 40px; width: 46px; height: 26px; background-size: 46px 26px; }
+  .book-arrow.previous { left: 86px; }
+  .book-arrow.next { left: 232px; }
+  .book-controls,
+  .game-button.compact { width: min(400px, calc(100vw - 24px)); }
+  .book-controls .game-button {
+    height: 40px;
+    min-height: 40px;
+    border-width: 6px;
+    border-image-width: 6px;
+    font-size: 16px;
+    text-shadow: 2px 2px #3f3f3f;
+  }
+}
+
+@media (max-width: 420px) {
+  .book-and-quill { transform: scale(.9); }
+  .java-footer span:last-child { display: none; }
+}

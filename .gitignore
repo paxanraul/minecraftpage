@@ -38,3 +38,12 @@ yarn-error.log*
 /.wrangler/
 /outputs/
 /work/
+
+# Build and editor leftovers
+*.tsbuildinfo
+*.local
+.cache/
+.turbo/
+
+# Legacy Codex/Sites hosting metadata
+/.openai/

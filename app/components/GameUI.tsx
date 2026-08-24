@@ -1,5 +1,8 @@
 "use client";
 
+/* Pixel-art item sprites must stay unoptimised and nearest-neighbour scaled. */
+/* eslint-disable @next/next/no-img-element */
+
 import type { ReactNode } from "react";
 
 export function GameButton({ children, onClick, compact = false }: { children: ReactNode; onClick?: () => void; compact?: boolean }) {
@@ -22,14 +25,20 @@ export function VoxelPig() {
 }
 
 export function LoadingWorld({ visible }: { visible: boolean }) {
-  return <div className={`loading-world ${visible ? "visible" : ""}`} role="status" aria-live="polite"><div className="dirt-background" /><strong>Загрузка мира...</strong><div className="minecraft-progress"><i /></div><span>Подготавливаем уютную комнату</span></div>;
+  return <div className={`loading-world ${visible ? "visible" : ""}`} role="status" aria-live="polite" aria-label="Загрузка мира">
+    <div className="loading-scene-dim" />
+    <strong>Загрузка мира</strong>
+    <div className="chunk-status" aria-hidden="true">{Array.from({ length: 81 }, (_, index) => <i key={index} style={{ "--chunk": index } as React.CSSProperties} />)}</div>
+    <span className="loading-percentage" aria-hidden="true" />
+    <small>Подготавливаем уютную комнату</small>
+  </div>;
 }
 
 export function GameHud({ selected = 4 }: { selected?: number }) {
-  const items = ["flower", "berry", "heart", "cake", "book", "diamond", "potion", "map", "star"];
-  return <div className="game-hud" aria-hidden="true"><div className="crosshair"><i /><i /></div><div className="hud-center"><div className="hud-bars"><div className="health-row">{Array.from({ length: 10 }, (_, index) => <i key={index}>♥</i>)}</div><div className="hunger-row">{Array.from({ length: 10 }, (_, index) => <i key={index}>♥</i>)}</div></div><div className="experience"><span>∞</span><i /></div><div className="true-hotbar">{items.map((item, index) => <span key={item} className={selected === index ? "selected" : ""}><i className={`inventory-item inventory-${item}`} /></span>)}</div></div></div>;
+  const items = ["pink_petals", "apple", "redstone", "cake", "book", "diamond", "experience_bottle", "filled_map", "nether_star"];
+  return <div className="game-hud" aria-hidden="true"><div className="crosshair"><i /><i /></div><div className="hud-center"><div className="hud-bars"><div className="health-row">{Array.from({ length: 10 }, (_, index) => <i key={index} />)}</div><div className="hunger-row">{Array.from({ length: 10 }, (_, index) => <i key={index} />)}</div></div><div className="experience"><span>∞</span><i /></div><div className="true-hotbar">{items.map((item, index) => <span key={item} className={selected === index ? "selected" : ""}><img className="hud-item-texture" src={`/minecraft/items/${item}.png`} alt="" draggable="false" /></span>)}</div></div></div>;
 }
 
-export function GameAchievement({ visible }: { visible: boolean }) {
-  return <div className={`game-achievement ${visible ? "visible" : ""}`} role="status" aria-live="polite"><i className="achievement-heart">♥</i><div><strong>Достижение получено!</strong><span>Нашёл любовь всей жизни</span></div></div>;
+export function GameAchievement({ visible, title = "Достижение получено!", subtitle = "Нашёл любовь всей жизни", icon = "♥" }: { visible: boolean; title?: string; subtitle?: string; icon?: string }) {
+  return <div className={`game-achievement ${visible ? "visible" : ""} ${icon === "♥" ? "love-achievement" : ""}`} role="status" aria-live="polite"><i className="achievement-heart">{icon}</i><div><strong>{title}</strong><span>{subtitle}</span></div></div>;
 }

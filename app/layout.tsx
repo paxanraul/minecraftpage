@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
+import { BackgroundMusic } from "./components/BackgroundMusic";
 import "./globals.css";
+import "./minecraft-exact.css";
+
+// The whole site is client-side interactive but has no request-time data, so
+// it can be safely pre-rendered for static hosting such as GitHub Pages.
+export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: "Наш маленький мир 💗",
@@ -28,7 +34,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru">
-      <body>{children}</body>
+      <body>
+        <BackgroundMusic />
+        {children}
+      </body>
     </html>
   );
 }
